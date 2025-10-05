@@ -15,6 +15,17 @@ exports.initializePaystack = async (req, res, next) => {
       });
     }
 
+    // Verify amount matches billing record if billId provided
+    if (metadata?.billId) {
+      const billing = await Billing.findByPk(metadata.billId);
+      if (billing && Math.abs(billing.totalAmount - amount) > 0.01) {
+        return res.status(400).json({
+          success: false,
+          message: 'Amount mismatch with billing record'
+        });
+      }
+    }
+
     // Make request to Paystack API
     const response = await axios.post(
       'https://api.paystack.co/transaction/initialize',
@@ -66,6 +77,18 @@ exports.verifyPaystack = async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: 'Transaction reference is required'
+      });
+    }
+
+    // Check if already processed (idempotency)
+    const existingBilling = await Billing.findOne({
+      where: { paymentReference: reference, paymentStatus: 'PAID' }
+    });
+    if (existingBilling) {
+      return res.json({
+        success: true,
+        message: 'Payment already processed',
+        data: { status: 'success', alreadyProcessed: true }
       });
     }
 
@@ -123,6 +146,11 @@ exports.verifyPaystack = async (req, res, next) => {
 // Handle Paystack webhook
 exports.paystackWebhook = async (req, res) => {
   // Validate event
+  if (!process.env.PAYSTACK_SECRET_KEY) {
+    console.error('PAYSTACK_SECRET_KEY not configured');
+    return res.status(500).send('Server configuration error');
+  }
+
   const hash = crypto.createHmac('sha512', process.env.PAYSTACK_SECRET_KEY)
     .update(JSON.stringify(req.body))
     .digest('hex');

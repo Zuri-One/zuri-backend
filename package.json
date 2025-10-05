@@ -55,6 +55,7 @@
     "pdfkit": "^0.15.2",
     "pg": "^8.16.3",
     "pg-hstore": "^2.3.4",
+    "prisma": "^6.16.3",
     "qrcode": "^1.5.4",
     "react-datepicker": "^8.2.0",
     "react-paystack": "^6.0.0",

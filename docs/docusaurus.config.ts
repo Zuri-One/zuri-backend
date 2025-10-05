@@ -64,6 +64,12 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
+          sidebarId: 'securitySidebar',
+          position: 'left',
+          label: 'Security',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'deploymentSidebar',
           position: 'left',
           label: 'Deployment',

@@ -34,9 +34,31 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Triage',
+      items: [
+        'api/triage/overview',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Billing & Payments',
+      items: [
+        'api/billing/overview',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Appointments',
       items: [
         'api/appointments/create',
+        'api/appointments/complete-api',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Doctors',
+      items: [
+        'api/doctors/complete-api',
       ],
     },
     {
@@ -58,6 +80,34 @@ const sidebars: SidebarsConfig = {
       label: 'Departments',
       items: [
         'api/departments/overview',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Examinations',
+      items: [
+        'api/examinations/overview',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Consent Management',
+      items: [
+        'api/consent/overview',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'ICD-11 Integration',
+      items: [
+        'api/icd/overview',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Video Consultations',
+      items: [
+        'api/video/overview',
       ],
     },
     {
@@ -92,9 +142,16 @@ const sidebars: SidebarsConfig = {
     },
   ],
 
+  // Security Sidebar
+  securitySidebar: [
+    'security/audit-report',
+    'security/comprehensive-audit',
+  ],
+
   // Guides Sidebar
   guidesSidebar: [
     'guides/getting-started',
+    'guides/prisma-migration',
   ],
 
   // Deployment Sidebar

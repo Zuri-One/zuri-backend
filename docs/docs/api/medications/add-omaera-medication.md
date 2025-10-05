@@ -18,7 +18,7 @@ Endpoint to create or update entries in the Omaera medication catalog used by Pa
 
 ## Authentication & Authorization
 
-- Requires Authorization header: Bearer <JWT>
+- Requires Authorization header: Bearer JWT_TOKEN
 - User must be active with role in: PHARMACIST, RECEPTIONIST, DOCTOR, LAB_TECHNICIAN, ADMIN
 - Enforced by the router middleware in [src/routes/v1/patient-billing.route.js](src/routes/v1/patient-billing.route.js) and the auth middleware [src/middleware/auth.middleware.js](src/middleware/auth.middleware.js)
 
