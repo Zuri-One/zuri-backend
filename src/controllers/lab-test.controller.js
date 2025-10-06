@@ -1410,12 +1410,12 @@ collectSample: async (req, res, next) => {
           {
             model: User,
             as: 'requestedBy',
-            attributes: ['id', 'surname', 'otherNames', 'role']
+            attributes: ['id', 'surname', 'otherNames', 'role', 'signatureUrl']
           },
           {
             model: User,
             as: 'sampleCollector',
-            attributes: ['id', 'surname', 'otherNames', 'role']
+            attributes: ['id', 'surname', 'otherNames', 'role', 'signatureUrl']
           }
         ]
       });
